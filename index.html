@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>我的台股自選</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>我的台股自選</h1>
+    <div class="updated" id="updated">讀取中…</div>
+  </header>
+
+  <main>
+    <section class="card" aria-label="自選清單">
+      <div class="list-head">
+        <span>名稱 / 代號</span><span>近 30 日</span><span class="r">最新價 / 漲跌</span>
+      </div>
+      <ul id="list" class="list"></ul>
+    </section>
+
+    <section class="card" id="detail" hidden>
+      <div class="detail-head">
+        <div>
+          <div class="detail-name" id="d-name"></div>
+          <div class="detail-sub" id="d-sub"></div>
+        </div>
+        <div class="r">
+          <div class="detail-price" id="d-price"></div>
+          <div class="detail-chg" id="d-chg"></div>
+        </div>
+      </div>
+      <div class="tabs" id="d-tabs" role="tablist">
+        <button data-m="1" class="on">1 個月</button>
+        <button data-m="3">3 個月</button>
+        <button data-m="6">6 個月</button>
+      </div>
+      <div class="legend">
+        <span><i class="ln close"></i>收盤價</span>
+        <span><i class="ln ma5"></i>5 日均線</span>
+        <span><i class="ln ma20"></i>20 日均線</span>
+      </div>
+      <div class="chart" id="d-chart"></div>
+      <div class="readout" id="d-readout"></div>
+    </section>
+
+    <section class="card" id="compare">
+      <h2 id="c-title">ETF 漲幅比較</h2>
+      <p class="hint">以區間第一天為 100%，比較之後的漲跌幅度</p>
+      <div class="tabs" id="c-tabs" role="tablist">
+        <button data-m="1">1 個月</button>
+        <button data-m="3" class="on">3 個月</button>
+        <button data-m="6">6 個月</button>
+      </div>
+      <div class="legend" id="c-legend"></div>
+      <div class="chart" id="c-chart"></div>
+      <div class="readout" id="c-readout"></div>
+    </section>
+
+    <div id="errors" class="errors" hidden></div>
+
+    <footer class="foot">
+      資料來源：臺灣證券交易所、證券櫃檯買賣中心。每個交易日約 14:30 自動更新。<br>
+      本頁僅整理公開行情資料，不構成任何投資建議。
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

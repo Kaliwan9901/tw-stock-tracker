@@ -1,0 +1,11 @@
+{
+  "_說明": "要追蹤的股票清單。market 填 TWSE（上市）或 TPEX（上櫃）。name 可留空，程式會自動抓。",
+  "stocks": [
+    { "code": "5904",   "name": "寶雅",       "market": "TPEX" },
+    { "code": "0050",   "name": "元大台灣50", "market": "TWSE" },
+    { "code": "2330",   "name": "台積電",     "market": "TWSE" },
+    { "code": "00406A", "name": "",           "market": "TWSE" },
+    { "code": "006208", "name": "富邦台50",   "market": "TWSE" }
+  ],
+  "compare": ["0050", "006208"]
+}
