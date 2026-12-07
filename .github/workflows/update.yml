@@ -35,7 +35,7 @@ jobs:
       - name: 有變動才 commit
         if: github.event_name != 'push'
         run: |
-          if git diff --quiet -- data/; then
+          if [ -z "$(git status --porcelain -- data/)" ]; then
             echo "資料沒有變動，略過 commit"
           else
             git config user.name "github-actions[bot]"
@@ -46,11 +46,7 @@ jobs:
             git push
           fi
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-
+  # 發佈網頁（獨立 job：就算這步失敗，股價資料也已經存好）
   deploy:
     needs: update
     runs-on: ubuntu-latest
@@ -58,5 +54,12 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main   # 取得剛 commit 的最新資料
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
       - id: deployment
         uses: actions/deploy-pages@v4
